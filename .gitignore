@@ -1,0 +1,19 @@
+# build output
+dist/
+
+# dependencies (none today, keep it that way)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# env & secrets
+.env
+.env.*
+
+# local Claude settings
+.claude/settings.local.json

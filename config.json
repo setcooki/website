@@ -1,0 +1,11 @@
+{
+  "name": "setcooki",
+  "role": "Tech for Good & Research Engineer",
+  "siteUrl": "https://setcooki.github.io/website/",
+  "substack": "https://setcooki.substack.com",
+  "github": "setcooki",
+  "maxPosts": 6,
+  "maxRepos": 6,
+  "featuredRepos": ["sentlog", "klaro-embed", "google-cmp-addon", "wp"],
+  "excludeRepos": ["website", "resume"]
+}

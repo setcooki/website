@@ -1,0 +1,14 @@
+{
+  "name": "setcooki-website",
+  "private": true,
+  "type": "module",
+  "description": "Personal site of setcooki: tech for good & research engineering, with Substack essays.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:offline": "node scripts/build.mjs --offline",
+    "dev": "node scripts/build.mjs && python3 -m http.server 8080 -d dist"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

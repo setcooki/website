@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}} — {{ROLE}}</title>
+  <meta name="description" content="{{NAME}} builds technology that serves people, not the other way round. Research engineering, open tools and essays.">
+  <link rel="canonical" href="{{SITE_URL}}">
+  <meta property="og:title" content="{{NAME}} — {{ROLE}}">
+  <meta property="og:description" content="Research engineering, open tools and essays on technology that serves people.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{SITE_URL}}">
+  <meta property="og:image" content="https://github.com/{{GITHUB}}.png?size=400">
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{NAME}} on Substack" href="{{SUBSTACK}}/feed">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="./">{{NAME}}</a>
+    <nav aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#writing">Writing</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <img class="avatar" src="https://github.com/{{GITHUB}}.png?size=240" alt="" width="120" height="120">
+      <p class="eyebrow">{{ROLE}}</p>
+      <h1>I build things, watch them break, and write about what I learn.</h1>
+      <p class="lede">Engineer and researcher working on technology that serves people and
+        the planet: privacy-preserving systems, open tools for mission-driven organisations,
+        and honest experiments with AI.</p>
+      <div class="actions">
+        <a class="btn primary" href="{{SUBSTACK}}/subscribe" rel="noopener">Subscribe on Substack</a>
+        <a class="btn" href="https://github.com/{{GITHUB}}" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About</h2>
+      <div class="cols">
+        <div>
+          <p>I've spent years as a full-stack developer and solo entrepreneur: shipping products,
+            maintaining open-source plugins and running infrastructure end to end. Today I put
+            that craft to work where it matters: research engineering for social impact.</p>
+          <p>I care about systems that respect the people who use them. That means consent by
+            design, data that stays where it belongs, and tools small organisations can actually
+            run.</p>
+        </div>
+        <ul class="focus" aria-label="Focus areas">
+          <li><strong>Tech for good</strong><span>Open tools for nonprofits and civil society</span></li>
+          <li><strong>Privacy &amp; consent</strong><span>On-device measurement, consent management</span></li>
+          <li><strong>Research engineering</strong><span>Prototypes that turn questions into evidence</span></li>
+          <li><strong>Full-stack craft</strong><span>From database to deploy, built to last</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="writing" class="writing">
+      <div class="section-head">
+        <h2>Writing</h2>
+        <a href="{{SUBSTACK}}" rel="noopener">All essays on Substack →</a>
+      </div>
+      <p class="section-intro">Sometimes it's tech. Sometimes it's life. Always from the inside.</p>
+      <ul class="posts">{{POSTS}}
+      </ul>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <a href="https://github.com/{{GITHUB}}?tab=repositories" rel="noopener">All repositories →</a>
+      </div>
+      <ul class="repos">{{REPOS}}
+      </ul>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let's build something useful</h2>
+      <p>Working on something for the public good and need an engineer who can research,
+        build and ship? Reach out.</p>
+      <div class="actions">
+        <a class="btn primary" href="{{SUBSTACK}}" rel="noopener">Message me on Substack</a>
+        <a class="btn" href="https://github.com/{{GITHUB}}" rel="noopener">github.com/{{GITHUB}}</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© {{YEAR}} {{NAME}} · Built by hand, hosted on GitHub Pages · <a href="{{SUBSTACK}}/feed">RSS</a></p>
+  </footer>
+</body>
+</html>

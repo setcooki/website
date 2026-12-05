@@ -1,0 +1,50 @@
+[
+  {
+    "name": "sentlog",
+    "description": "A privacy-preserving on-device SDK for measuring genuine human presence, engagement, and directed intent.",
+    "url": "https://github.com/setcooki/sentlog",
+    "language": "C++",
+    "stars": 0,
+    "pushed": "2026-11-03T13:53:15Z"
+  },
+  {
+    "name": "klaro-embed",
+    "description": "Embed adapter for klaro consent manager",
+    "url": "https://github.com/setcooki/klaro-embed",
+    "language": "PHP",
+    "stars": 3,
+    "pushed": "2021-02-01T12:20:57Z"
+  },
+  {
+    "name": "google-cmp-addon",
+    "description": "Adds the missing functionality for google consent pupose management",
+    "url": "https://github.com/setcooki/google-cmp-addon",
+    "language": "TypeScript",
+    "stars": 0,
+    "pushed": "2025-03-03T08:49:32Z"
+  },
+  {
+    "name": "wp",
+    "description": "Wordpress RAD Framework",
+    "url": "https://github.com/setcooki/wp",
+    "language": "PHP",
+    "stars": 1,
+    "pushed": "2026-08-17T11:18:32Z"
+  },
+  {
+    "name": "fugu-storybook",
+    "description": "storybook",
+    "url": "https://github.com/setcooki/fugu-storybook",
+    "language": "",
+    "stars": 0,
+    "pushed": "2022-11-23T11:37:23Z"
+  },
+  {
+    "name": "react-dashboard",
+    "description": "demo dashboard",
+    "url": "https://github.com/setcooki/react-dashboard",
+    "language": "JavaScript",
+    "stars": 0,
+    "pushed": "2022-09-16T09:28:33Z"
+  }
+]
