@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the static site: src/ -> dist/.
-// Fetches the latest Substack posts and public GitHub repos, caches them in
+// Fetches the latest Substack posts and each project's site meta, caches them in
 // data/*.json, and renders them into the HTML at build time (no client JS).
 // If a fetch fails, the last cached data is used so a deploy never breaks.
 // Usage: node scripts/build.mjs [--offline]
@@ -94,26 +94,70 @@ async function fetchPosts() {
   }));
 }
 
-async function fetchRepos() {
-  const headers = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
-  const repos = await (
-    await get(`https://api.github.com/users/${config.github}/repos?per_page=100&sort=pushed`, headers)
-  ).json();
-
-  const pool = repos.filter(
-    (r) => !r.fork && !r.archived && !r.private && r.description && !config.excludeRepos.includes(r.name),
+// Parse <meta> and <link> tags into attribute maps (attribute order varies by site).
+const attrs = (tagHtml) =>
+  Object.fromEntries(
+    [...tagHtml.matchAll(/([\w:-]+)\s*=\s*("([^"]*)"|'([^']*)')/g)].map((m) => [m[1].toLowerCase(), decodeEntities(m[3] ?? m[4])]),
   );
-  const featured = config.featuredRepos.map((n) => pool.find((r) => r.name === n)).filter(Boolean);
-  const rest = pool.filter((r) => !featured.includes(r));
 
-  return [...featured, ...rest].slice(0, config.maxRepos).map((r) => ({
-    name: r.name,
-    description: r.description,
-    url: r.html_url,
-    language: r.language ?? '',
-    stars: r.stargazers_count,
-    pushed: r.pushed_at,
-  }));
+function readSiteMeta(html, baseUrl) {
+  const metas = (html.match(/<meta\b[^>]*>/gi) ?? []).map(attrs);
+  const links = (html.match(/<link\b[^>]*>/gi) ?? []).map(attrs);
+  const meta = (key) => metas.find((m) => m.name === key || m.property === key)?.content ?? '';
+  const link = (rel, pred = () => true) => links.find((l) => l.rel?.split(/\s+/).includes(rel) && pred(l))?.href ?? '';
+  const abs = (u) => (u ? new URL(u, baseUrl).href : '');
+
+  return {
+    description: meta('description') || meta('og:description'),
+    icon: abs(
+      link('apple-touch-icon') ||
+        link('icon', (l) => l.type === 'image/svg+xml') ||
+        link('icon', (l) => /png/.test(l.type ?? '') || /\.png/.test(l.href)),
+    ),
+  };
+}
+
+// Icons are self-hosted: some sites block hotlinking (Cross-Origin-Resource-Policy),
+// and serving them ourselves keeps visitors from pinging third-party hosts.
+const iconTypes = { 'image/png': '.png', 'image/svg+xml': '.svg', 'image/jpeg': '.jpg', 'image/webp': '.webp' };
+
+async function downloadIcon(iconUrl, siteUrl) {
+  const res = await get(iconUrl);
+  const ext = iconTypes[(res.headers.get('content-type') ?? '').split(';')[0].trim()];
+  if (!ext) throw new Error(`unsupported icon type at ${iconUrl}`);
+  const file = new URL(siteUrl).host.replace(/^www\./, '') + ext;
+  await mkdir(path.join(dataDir, 'icons'), { recursive: true });
+  await writeFile(path.join(dataDir, 'icons', file), Buffer.from(await res.arrayBuffer()));
+  return file;
+}
+
+// The projects themselves (name, url, tagline) live in config.json; description and icon
+// are pulled from each site's own meta tags. A config `description` overrides the site's.
+async function fetchProjects() {
+  const cached = await readCache('projects');
+  return Promise.all(
+    config.projects.map(async (p) => {
+      const prev = cached.find((c) => c.url === p.url) ?? {};
+      let site = {};
+      let icon = prev.icon ?? '';
+      if (!offline) {
+        try {
+          site = readSiteMeta(await (await get(p.url)).text(), p.url);
+          const iconUrl = p.icon ? new URL(p.icon, p.url).href : site.icon;
+          if (iconUrl) icon = await downloadIcon(iconUrl, p.url);
+        } catch (err) {
+          console.warn(`! ${p.name}: fetch failed (${err.message}), using cached data`);
+        }
+      }
+      return {
+        name: p.name,
+        url: p.url,
+        tagline: p.tagline ?? '',
+        description: p.description || site.description || prev.description || '',
+        icon, // file name in data/icons/, served from assets/projects/
+      };
+    }),
+  );
 }
 
 // ---------- render ----------
@@ -135,26 +179,37 @@ const renderPosts = (posts) =>
         .join('')
     : `<li class="empty">New essays coming soon — <a href="${escapeHtml(config.substack)}">read on Substack</a>.</li>`;
 
-const renderRepos = (repos) =>
-  repos
-    .map(
-      (r) => `
-        <li class="repo">
-          <a href="${escapeHtml(safeUrl(r.url))}" rel="noopener">
-            <h3>${escapeHtml(r.name)}</h3>
-            <p>${escapeHtml(r.description)}</p>
-            <span class="meta">${[r.language, r.stars ? `★ ${r.stars}` : ''].filter(Boolean).map(escapeHtml).join(' · ')}</span>
+const renderProjects = (projects) =>
+  projects
+    .map((p) => {
+      const host = new URL(p.url).host.replace(/^www\./, '');
+      const icon = /^[\w.-]+$/.test(p.icon ?? '') ? `assets/projects/${p.icon}` : '';
+      return `
+        <li class="project">
+          <a href="${escapeHtml(safeUrl(p.url))}" rel="noopener">
+            <div class="project-head">
+              ${icon ? `<img src="${escapeHtml(icon)}" alt="" width="44" height="44" loading="lazy">` : ''}
+              <div>
+                <h3>${escapeHtml(p.name)}</h3>
+                ${p.tagline ? `<p class="tagline">${escapeHtml(p.tagline)}</p>` : ''}
+              </div>
+            </div>
+            <p>${escapeHtml(p.description)}</p>
+            <span class="meta">${escapeHtml(host)} ↗</span>
           </a>
-        </li>`,
-    )
+        </li>`;
+    })
     .join('');
 
 // ---------- build ----------
 
-const [posts, repos] = await Promise.all([withCache('posts', fetchPosts), withCache('repos', fetchRepos)]);
+const [posts, projects] = await Promise.all([withCache('posts', fetchPosts), withCache('projects', fetchProjects)]);
 
 await rm(dist, { recursive: true, force: true });
 await cp(src, dist, { recursive: true });
+if (existsSync(path.join(dataDir, 'icons'))) {
+  await cp(path.join(dataDir, 'icons'), path.join(dist, 'assets/projects'), { recursive: true });
+}
 
 const vars = {
   NAME: escapeHtml(config.name),
@@ -162,9 +217,11 @@ const vars = {
   SITE_URL: escapeHtml(config.siteUrl),
   SUBSTACK: escapeHtml(config.substack),
   GITHUB: escapeHtml(config.github),
+  LINKEDIN: escapeHtml(safeUrl(config.linkedin)),
+  VENTURES: String(config.projects.length),
   YEAR: String(new Date().getFullYear()),
   POSTS: renderPosts(posts),
-  REPOS: renderRepos(repos),
+  PROJECTS: renderProjects(projects),
 };
 
 const indexPath = path.join(dist, 'index.html');
@@ -172,4 +229,4 @@ const html = (await readFile(indexPath, 'utf8')).replace(/\{\{(\w+)\}\}/g, (m, k
 await writeFile(indexPath, html);
 await writeFile(path.join(dist, '.nojekyll'), '');
 
-console.log(`✓ built dist/ — ${posts.length} posts, ${repos.length} repos`);
+console.log(`✓ built dist/ — ${posts.length} posts, ${projects.length} projects`);

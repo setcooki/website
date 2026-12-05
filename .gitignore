@@ -17,3 +17,7 @@ Thumbs.db
 
 # local Claude settings
 .claude/settings.local.json
+
+# yarn
+.yarn/
+yarn-error.log

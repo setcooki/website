@@ -1,11 +1,37 @@
 {
   "name": "setcooki",
-  "role": "Tech for Good & Research Engineer",
+  "role": "Tech for Good & Reset Engineer",
   "siteUrl": "https://setcooki.github.io/website/",
   "substack": "https://setcooki.substack.com",
   "github": "setcooki",
+  "linkedin": "https://www.linkedin.com/in/setcookie",
   "maxPosts": 6,
-  "maxRepos": 6,
-  "featuredRepos": ["sentlog", "klaro-embed", "google-cmp-addon", "wp"],
-  "excludeRepos": ["website", "resume"]
+  "projects": [
+    {
+      "name": "Action Network Worldwide",
+      "url": "https://actionnetwork.world",
+      "tagline": "Connect, grow and build"
+    },
+    {
+      "name": "NGOstack",
+      "url": "https://ngostack.org",
+      "tagline": "The operating system for modern NGOs",
+      "icon": "/logo-wordmark.svg"
+    },
+    {
+      "name": "NGOradar",
+      "url": "https://ngoradar.org",
+      "tagline": "Funding and events for NGOs and impact startups"
+    },
+    {
+      "name": "NGOmate",
+      "url": "https://ngomate.org",
+      "tagline": "A free, local AI assistant for NGOs"
+    },
+    {
+      "name": "Sentimus",
+      "url": "https://sentimus.co",
+      "tagline": "Human sensing as a service"
+    }
+  ]
 }

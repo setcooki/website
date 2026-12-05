@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Action Network Worldwide",
+    "url": "https://actionnetwork.world",
+    "tagline": "Connect, grow and build",
+    "description": "Action Network Worldwide is a global community of organizations and practitioners sharing connections, learning, funding access and tools for impact.",
+    "icon": "actionnetwork.world.png"
+  },
+  {
+    "name": "NGOstack",
+    "url": "https://ngostack.org",
+    "tagline": "The operating system for modern NGOs",
+    "description": "Run your whole organisation on one platform: opportunities, proposals, projects, funder intelligence and a global network. One org plan for your entire team.",
+    "icon": "ngostack.org.svg"
+  },
+  {
+    "name": "NGOradar",
+    "url": "https://ngoradar.org",
+    "tagline": "Funding and events for NGOs and impact startups",
+    "description": "Open funding calls, events, courses and collaborations for non-profits and impact startups. All 17 SDGs, updated daily. €7/month, 7-day free trial.",
+    "icon": "ngoradar.org.png"
+  },
+  {
+    "name": "NGOmate",
+    "url": "https://ngomate.org",
+    "tagline": "A free, local AI assistant for NGOs",
+    "description": "NGOmate is a free, open-source AI assistant for the back-office work of NGOs. Responsible and low-carbon by design, it runs a small open-weight model on your own computer, with no subscription.",
+    "icon": "ngomate.org.png"
+  },
+  {
+    "name": "Sentimus",
+    "url": "https://sentimus.co",
+    "tagline": "Human sensing as a service",
+    "description": "People are the sensors. Mobile, offline-first responses from communities turn into honest, conservative, auditable evidence for impact claims — for projects where community assessment is needed and external auditing is impractical.",
+    "icon": "sentimus.co.png"
+  }
+]
