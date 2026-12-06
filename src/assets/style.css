@@ -22,6 +22,14 @@
   --on-desktop: #ffffff;
   --hill-far: #5459a0;
   --hill-near: #42468a;
+  --tree: #3a3e7c;
+  --house: #d9d4c4;
+  --house-roof: #9a3b34;
+  --win: #3a3e7c;
+  --cloud: rgba(255, 255, 255, .55);
+  --cloud-solid: #e4e4f2;
+  --bird: #2e3170;
+  --sun: #ffe27a;
   --star: transparent;
   --chrome: Charcoal, Chicago, ChicagoFLF, Geneva, Verdana, sans-serif;
   --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; /* prose stays modern for readability */
@@ -69,6 +77,12 @@
     --alert: #ff6b5c;
     --hill-far: #2e2e3e;
     --hill-near: #34344a;
+    --tree: #262633;
+    --house: #4a4a5e;
+    --house-roof: #3c2f3a;
+    --win: #ffd76a;
+    --cloud: rgba(255, 255, 255, .06);
+    --cloud-solid: #6a6a80;
     --star: #c9c9ff;
   }
 }
@@ -97,13 +111,74 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--menu-hi); outline-offset: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- desktop scene: pixel hills (and stars at night) behind the window ---------- */
+/* ---------- desktop scene: pixel hills behind the window; sun and clouds by day, moon and stars at night ---------- */
 .scene { position: fixed; left: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none; }
 .hill-far { fill: var(--hill-far); }
 .hill-near { fill: var(--hill-near); }
-.stars { fill: var(--star); animation: twinkle 4s steps(2) infinite alternate; }
+.trees { fill: var(--tree); }
+.house { fill: var(--house); }
+.roof, .door { fill: var(--house-roof); }
+.homestead .hill-near { fill: var(--hill-near); }
+.win { fill: var(--win); }
+.clouds { fill: var(--cloud); }
+.stars { fill: var(--star); }
+.sun { fill: var(--sun); }
+.moon, .shooting { display: none; }
+
+.drift { animation: drift 80s linear infinite; }
+@keyframes drift { to { transform: translateX(160px); } }   /* one pattern tile: loops seamlessly */
+.scroll-far { animation: scroll 160s linear infinite; }
+@keyframes scroll { to { transform: translateX(-160px); } }
+
+/* chimney smoke */
+.puff { fill: var(--cloud-solid); opacity: 0; animation: puff 4.5s steps(9) infinite; }
+.puff.p1 { animation-delay: 1.5s; }
+.puff.p2 { animation-delay: 3s; }
+@keyframes puff {
+  0% { opacity: .9; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(3px, -9px); }
+}
+
+/* birds by day */
+.birds { fill: var(--bird); }
+.flock { animation: fly 45s linear infinite; }
+@keyframes fly { from { transform: translate(-30px, 0); } 50% { transform: translate(170px, -2px); } to { transform: translate(370px, 1px); } }
+.wing-dn { animation: flap .5s steps(1) infinite; }
+.wing-up { animation: flap .5s steps(1) infinite reverse; }
+@keyframes flap { 50% { opacity: 0; } }
+
+/* fireflies at night */
+.fireflies { display: none; }
+.rays { animation: blink 6s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-color-scheme: dark) {
+  .sun { display: none; }
+  .moon { display: inline; fill: #e8e4c8; }
+  .moon-shadow { fill: var(--desktop); }
+  .stars { animation: twinkle 4s steps(2) infinite alternate; }
+  .win { animation: flicker 7s steps(1) infinite; }
+  .shooting { display: inline; fill: #fff; opacity: 0; animation: shoot 14s linear infinite 3s; }
+  .birds { display: none; }
+  .fireflies { display: inline; fill: #e6ff7a; }
+  .fly { opacity: 0; animation: glow 3.2s steps(4) infinite; }
+  .fly.f1 { animation-delay: .8s; animation-duration: 4s; }
+  .fly.f2 { animation-delay: 1.9s; animation-duration: 2.7s; }
+  .fly.f3 { animation-delay: 2.6s; animation-duration: 3.6s; }
+}
+@keyframes glow { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
 @keyframes twinkle { to { opacity: .45; } }
-@media (prefers-reduced-motion: reduce) { .stars { animation: none; } }
+@keyframes flicker { 92% { opacity: .55; } 94% { opacity: 1; } }
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0, 0); }
+  1% { opacity: 1; }
+  6% { opacity: 0; transform: translate(60px, 10px); }
+  100% { opacity: 0; transform: translate(60px, 10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift, .scroll-far, .rays, .stars, .win, .shooting, .puff, .flock, .wing-up, .wing-dn, .fly { animation: none; }
+  .wing-dn, .puff, .fly { opacity: 0; }
+}
 
 /* ---------- menu bar ---------- */
 .menubar {
