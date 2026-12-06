@@ -32,6 +32,19 @@
     </nav>
   </header>
 
+  <svg class="scene" aria-hidden="true" width="100%" height="180" shape-rendering="crispEdges">
+    <defs>
+      <pattern id="scene-far" width="160" height="30" patternUnits="userSpaceOnUse"><path class="hill-far" d="M0 16h2v14h-2zM2 15h2v15h-2zM4 14h2v16h-2zM6 13h1v17h-1zM7 12h2v18h-2zM9 11h2v19h-2zM11 10h11v20h-11zM22 11h13v19h-13zM35 12h2v18h-2zM37 13h1v17h-1zM38 14h2v16h-2zM40 15h2v15h-2zM42 16h1v14h-1zM43 17h3v13h-3zM46 18h4v12h-4zM50 17h5v13h-5zM55 16h9v14h-9zM64 17h7v13h-7zM71 16h6v14h-6zM77 15h1v15h-1zM78 16h4v14h-4zM82 17h2v13h-2zM84 18h2v12h-2zM86 19h1v11h-1zM87 20h2v10h-2zM89 21h2v9h-2zM91 22h11v8h-11zM102 21h13v9h-13zM115 20h2v10h-2zM117 19h1v11h-1zM118 18h2v12h-2zM120 17h2v13h-2zM122 16h1v14h-1zM123 15h3v15h-3zM126 14h4v16h-4zM130 15h5v15h-5zM135 16h9v14h-9zM144 15h7v15h-7zM151 16h6v14h-6zM157 17h1v13h-1zM158 16h2v14h-2z"/></pattern>
+      <pattern id="scene-near" width="160" height="30" patternUnits="userSpaceOnUse"><path class="hill-near" d="M0 24h1v6h-1zM1 23h2v7h-2zM3 22h2v8h-2zM5 21h7v9h-7zM12 20h4v10h-4zM16 19h2v11h-2zM18 20h3v10h-3zM21 21h2v9h-2zM23 22h6v8h-6zM29 21h3v9h-3zM32 20h3v10h-3zM35 21h10v9h-10zM45 22h3v8h-3zM48 23h1v7h-1zM49 24h1v6h-1zM50 25h2v5h-2zM52 26h1v4h-1zM53 27h8v3h-8zM61 26h8v4h-8zM69 25h2v5h-2zM71 24h2v6h-2zM73 23h7v7h-7zM80 24h7v6h-7zM87 23h3v7h-3zM90 22h7v8h-7zM97 21h2v9h-2zM99 20h2v10h-2zM101 19h2v11h-2zM103 18h5v12h-5zM108 19h2v11h-2zM110 20h2v10h-2zM112 21h3v9h-3zM115 22h4v8h-4zM119 23h3v7h-3zM122 24h2v6h-2zM124 25h6v5h-6zM130 24h3v6h-3zM133 23h3v7h-3zM136 24h3v6h-3zM139 25h3v5h-3zM142 26h9v4h-9zM151 27h6v3h-6zM157 26h2v4h-2zM159 25h1v5h-1z"/></pattern>
+      <pattern id="scene-stars" width="160" height="30" patternUnits="userSpaceOnUse"><g class="stars"><rect x="159" y="6" width="1" height="1"/><rect x="91" y="13" width="1" height="1"/><rect x="135" y="2" width="1" height="1"/><rect x="119" y="5" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="28" y="7" width="1" height="1"/><rect x="120" y="5" width="1" height="1"/><rect x="97" y="10" width="1" height="1"/><rect x="26" y="11" width="1" height="1"/><rect x="63" y="2" width="1" height="1"/><rect x="55" y="8" width="1" height="1"/><rect x="71" y="4" width="1" height="1"/><rect x="99" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/></g></pattern>
+    </defs>
+    <g transform="scale(6)">
+      <rect width="1000" height="30" fill="url(#scene-stars)"/>
+      <rect width="1000" height="30" fill="url(#scene-far)"/>
+      <rect width="1000" height="30" fill="url(#scene-near)"/>
+    </g>
+  </svg>
+
   <main id="main" class="window">
     <div class="titlebar" aria-hidden="true"><i class="box"></i><span>{{NAME}}&#39;s home page</span><i class="box zoom"></i></div>
     <div class="window-body">

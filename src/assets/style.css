@@ -20,6 +20,9 @@
   --sticky-ink: #2a2a12;
   --alert: #c0302a;
   --on-desktop: #ffffff;
+  --hill-far: #5459a0;
+  --hill-near: #42468a;
+  --star: transparent;
   --chrome: Charcoal, Chicago, ChicagoFLF, Geneva, Verdana, sans-serif;
   --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; /* prose stays modern for readability */
   --mono: Monaco, Menlo, "Courier New", monospace;
@@ -64,6 +67,9 @@
     --sticky: #4d4620;
     --sticky-ink: #f6efc0;
     --alert: #ff6b5c;
+    --hill-far: #2e2e3e;
+    --hill-near: #34344a;
+    --star: #c9c9ff;
   }
 }
 
@@ -90,6 +96,14 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .skip:focus { left: 1rem; z-index: 10; }
 :focus-visible { outline: 2px solid var(--menu-hi); outline-offset: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- desktop scene: pixel hills (and stars at night) behind the window ---------- */
+.scene { position: fixed; left: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none; }
+.hill-far { fill: var(--hill-far); }
+.hill-near { fill: var(--hill-near); }
+.stars { fill: var(--star); animation: twinkle 4s steps(2) infinite alternate; }
+@keyframes twinkle { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .stars { animation: none; } }
 
 /* ---------- menu bar ---------- */
 .menubar {
