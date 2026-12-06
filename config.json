@@ -31,7 +31,8 @@
     {
       "name": "Sentimus",
       "url": "https://sentimus.co",
-      "tagline": "Human sensing as a service"
+      "tagline": "Human sensing as a service",
+      "iconFile": "sentimus-mark.svg"
     }
   ]
 }

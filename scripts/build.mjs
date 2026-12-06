@@ -132,7 +132,8 @@ async function downloadIcon(iconUrl, siteUrl) {
 }
 
 // The projects themselves (name, url, tagline) live in config.json; description and icon
-// are pulled from each site's own meta tags. A config `description` overrides the site's.
+// are pulled from each site's own meta tags. A config `description` overrides the site's;
+// a config `iconFile` (a file committed in data/icons/) replaces the downloaded icon.
 async function fetchProjects() {
   const cached = await readCache('projects');
   return Promise.all(
@@ -144,7 +145,7 @@ async function fetchProjects() {
         try {
           site = readSiteMeta(await (await get(p.url)).text(), p.url);
           const iconUrl = p.icon ? new URL(p.icon, p.url).href : site.icon;
-          if (iconUrl) icon = await downloadIcon(iconUrl, p.url);
+          if (iconUrl && !p.iconFile) icon = await downloadIcon(iconUrl, p.url);
         } catch (err) {
           console.warn(`! ${p.name}: fetch failed (${err.message}), using cached data`);
         }
@@ -154,7 +155,7 @@ async function fetchProjects() {
         url: p.url,
         tagline: p.tagline ?? '',
         description: p.description || site.description || prev.description || '',
-        icon, // file name in data/icons/, served from assets/projects/
+        icon: p.iconFile || icon, // file name in data/icons/, served from assets/projects/
       };
     }),
   );
