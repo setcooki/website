@@ -29,9 +29,10 @@ Package manager is **Yarn 1** (`packageManager` in package.json). Use `yarn`, ne
 
 1. **Zero dependencies.** Plain HTML, CSS and Node built-ins only. No frameworks, bundlers, npm packages or client-side JS
    unless there is a clear need that cannot be met otherwise. Ask before adding any. The one approved exception is
-   `src/assets/music.js` (the owner asked for it): an original 8-bit tune rendered through a small NES (2A03 APU)
-   emulation into a Web Audio buffer on first play, behind a Control Strip play/pause button. It must stay self-contained: no audio files, no network, no storage, never autoplay, and the
-   page must work without it.
+   `src/assets/music.js` (the owner asked for it): a Control Strip play/pause button that loops one self-hosted track,
+   "Takeoff for Combat" by Spring Spring (0CC-FamiTracker, CC0, from OpenGameArt), in `src/assets/music/` as OGG plus an
+   MP3 fallback. No other audio files, no third-party requests, no storage, nothing loads before play, never autoplay,
+   and the page must work without it.
 2. **Render at build time.** Content (posts, projects) is baked into HTML so the page works without JavaScript and is indexable.
 3. **Relative asset paths.** The site is served under `/website/`, so never use root-absolute paths (`/assets/...`).
 4. **Escape everything external.** Every value that comes from the feed or the API goes through `escapeHtml`, and URLs through `safeUrl` (https only).

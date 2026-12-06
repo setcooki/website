@@ -317,6 +317,7 @@ section[id] { scroll-margin-top: var(--s6); }
 @keyframes eq { from { height: 20%; } to { height: 100%; } }
 .cs-title { white-space: nowrap; }
 .cs-title small { font-weight: normal; color: var(--muted); }
+.cs-title a, .cs-title a:visited { color: inherit; }
 .cs-vol input { width: 4.5rem; accent-color: var(--menu-hi); vertical-align: middle; }
 .cs-tab {
   align-self: stretch; width: .75rem; margin-left: .2rem;
