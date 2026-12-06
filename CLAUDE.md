@@ -41,6 +41,6 @@ Package manager is **Yarn 1** (`packageManager` in package.json). Use `yarn`, ne
 7. **Privacy.** No trackers, analytics or third-party scripts. Never publish or link the owner's CV/resume, email address or other personal details
    unless the owner explicitly asks.
 8. **Honest copy.** Do not invent credentials, employers, clients or achievements. Bio claims must come from the owner.
-9. **Style.** 2-space indent, LF, UTF-8 (see `.editorconfig`). CSS uses the custom properties in `:root`, so add tokens there rather than hard-coding colours.
+9. **Style.** 2-space indent, LF, UTF-8 (see `.editorconfig`). CSS uses the custom properties in `:root`: colours, the spacing scale (`--s1`…`--s8`) and the type scale (`--t-*`). Add tokens there rather than hard-coding values.
 10. **Git.** Small, focused commits with imperative subject lines. `dist/` is never committed. Run `yarn build` before committing
     changes to `src/` or `scripts/`.
