@@ -3,7 +3,7 @@
 Personal site of **setcooki**: Tech for Good & Reset Engineer, with essays from
 [Substack](https://setcooki.substack.com).
 
-**Live:** https://setcooki.github.io/website/
+**Live:** https://set.cooki.me/ (GitHub Pages; https://setcooki.github.io/website/ redirects there)
 
 ## How it works
 

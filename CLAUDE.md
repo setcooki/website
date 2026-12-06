@@ -2,7 +2,7 @@
 
 Personal site of **setcooki**: Tech for Good & Reset Engineer. It presents the person, their
 open-source work, and their Substack essays (https://setcooki.substack.com).
-Hosted on GitHub Pages at https://setcooki.github.io/website/ (repo `setcooki/website`).
+Hosted on GitHub Pages at https://set.cooki.me/ (custom domain; repo `setcooki/website`, whose github.io URL redirects there).
 
 ## Architecture
 
@@ -34,7 +34,7 @@ Package manager is **Yarn 1** (`packageManager` in package.json). Use `yarn`, ne
    MP3 fallback. No other audio files, no third-party requests, no storage, nothing loads before play, never autoplay,
    and the page must work without it.
 2. **Render at build time.** Content (posts, projects) is baked into HTML so the page works without JavaScript and is indexable.
-3. **Relative asset paths.** The site is served under `/website/`, so never use root-absolute paths (`/assets/...`).
+3. **Relative asset paths.** Never use root-absolute paths (`/assets/...`): the page must work both on the custom domain and under `/website/` (local previews, the github.io fallback).
 4. **Escape everything external.** Every value that comes from the feed or the API goes through `escapeHtml`, and URLs through `safeUrl` (https only).
 5. **Builds never fail on network.** A fetch error falls back to `data/` cache with a warning and is never a hard failure.
 6. **Accessibility & performance.** Semantic landmarks, visible focus, alt text (empty for decorative images), `prefers-color-scheme`
