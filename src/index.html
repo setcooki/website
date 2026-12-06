@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{NAME}} — {{ROLE}}</title>
-  <meta name="description" content="{{NAME}} builds technology that serves people, not the other way round. Reset engineering for static organisations, open tools for NGOs, and essays.">
+  <title>{{NAME}} · {{ROLE}}</title>
+  <meta name="description" content="Reset engineering for organisations that have slowed down, software for NGOs (NGOstack, NGOradar, NGOmate) and essays on Substack.">
   <link rel="canonical" href="{{SITE_URL}}">
-  <meta property="og:title" content="{{NAME}} — {{ROLE}}">
-  <meta property="og:description" content="Reset engineering, open tools for NGOs and essays on technology that serves people.">
+  <meta property="og:title" content="{{NAME}} · {{ROLE}}">
+  <meta property="og:description" content="Reset engineering, software for NGOs and essays on Substack.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{SITE_URL}}">
   <meta property="og:image" content="https://github.com/{{GITHUB}}.png?size=400">
-  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#dddddd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2b2b2e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="{{NAME}} on Substack" href="{{SUBSTACK}}/feed">
   <link rel="stylesheet" href="assets/style.css">
@@ -20,8 +20,9 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="wordmark" href="./">{{NAME}}</a>
+  <header class="menubar">
+    <a class="menu-logo" href="./" aria-label="{{NAME}}, home">s</a>
+    <span class="menu-name">{{NAME}}</span>
     <nav aria-label="Primary">
       <a href="#about">About</a>
       <a href="#reset">Reset</a>
@@ -31,14 +32,19 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" class="window">
+    <div class="titlebar" aria-hidden="true"><i class="box"></i><span>{{NAME}}&#39;s home page</span><i class="box zoom"></i></div>
+    <div class="window-body">
     <section class="hero">
+      <aside class="sticky" aria-label="Latest essay">
+        <p>New on Substack:</p>
+        <a href="{{LATEST_URL}}" rel="noopener">{{LATEST_TITLE}}</a>
+      </aside>
       <img class="avatar" src="https://github.com/{{GITHUB}}.png?size=240" alt="" width="120" height="120">
       <p class="eyebrow">{{ROLE}}</p>
       <h1>I build things, watch them break, and write about what I learn.</h1>
-      <p class="lede">I build technology that serves people and the planet, and I help static
-        organisations get back into startup mode. Open tools for mission-driven teams,
-        privacy by design, and honest experiments with AI.</p>
+      <p class="lede">I help established organisations work like startups again. I also run
+        NGOstack, NGOradar and NGOmate, software for NGOs and the people who fund them.</p>
       <div class="actions">
         <a class="btn primary" href="{{SUBSTACK}}/subscribe" rel="noopener">Subscribe on Substack</a>
         <a class="btn" href="{{LINKEDIN}}" rel="noopener me">LinkedIn</a>
@@ -55,8 +61,8 @@
         <li><strong>40+</strong><span>open-source repositories</span></li>
       </ul>
       <div class="track-cta">
-        <p>Two decades of shipping for clients, startups and my own ventures, from first prototype to production.</p>
-        <a class="btn" href="{{LINKEDIN}}" rel="noopener me">Full history on LinkedIn</a>
+        <p>The full history is on LinkedIn.</p>
+        <a class="btn" href="{{LINKEDIN}}" rel="noopener me">View on LinkedIn</a>
       </div>
     </section>
 
@@ -64,29 +70,29 @@
       <h2>About</h2>
       <div class="cols">
         <div>
-          <p>I've spent years as a full-stack developer and solo entrepreneur: shipping products,
-            maintaining open-source plugins and running infrastructure end to end. Today I put
-            that craft to work where it matters: reset engineering for social impact.</p>
-          <p>I care about systems that respect the people who use them. That means consent by
-            design, data that stays where it belongs, and tools small organisations can actually
-            run.</p>
+          <p>I've worked for years as a full-stack developer and solo entrepreneur. I've built
+            products, maintained open-source WordPress plugins and run my own infrastructure.
+            These days most of my time goes into NGOs and reset engineering.</p>
+          <p>I care about software that respects its users. In practice that means asking for
+            consent properly, keeping data where it belongs, and building tools a five-person
+            team can run without an IT department.</p>
         </div>
         <ul class="focus" aria-label="Focus areas">
-          <li><strong>Tech for good</strong><span>Open tools for nonprofits and civil society</span></li>
-          <li><strong>Privacy &amp; consent</strong><span>On-device measurement, consent management</span></li>
-          <li><strong>Reset engineering</strong><span>Getting static organisations back into startup mode</span></li>
-          <li><strong>Full-stack craft</strong><span>From database to deploy, built to last</span></li>
+          <li><strong>Tech for good</strong><span>Software for nonprofits and civil society</span></li>
+          <li><strong>Privacy &amp; consent</strong><span>On-device measurement and consent tools</span></li>
+          <li><strong>Reset engineering</strong><span>Helping established organisations move fast again</span></li>
+          <li><strong>Full stack</strong><span>Backend, frontend and the servers they run on</span></li>
         </ul>
       </div>
     </section>
 
     <section id="reset" class="reset">
       <p class="eyebrow">Reset engineering</p>
-      <h2>Your organisation used to move fast. Let's get that back.</h2>
+      <h2>Your organisation used to move fast. It can again.</h2>
 
       <div class="reset-grid">
         <div class="pains">
-          <h3>Sound familiar?</h3>
+          <h3>Typical signs</h3>
           <ul>
             <li>A simple tool takes a year and a tender to ship.</li>
             <li>Your software costs more every year and does less.</li>
@@ -95,23 +101,23 @@
           </ul>
         </div>
         <div class="offer">
-          <p>I come in as a hands-on engineer, not a consultant with slides. We pick the one thing
-            that's slowing you down most and rebuild it the way a startup would: small, fast and
-            in front of real users, in weeks rather than quarters.</p>
+          <p>I work as an engineer inside your team. We find the process that slows you down most
+            and rebuild it the way a startup would: a small first version, in front of real users,
+            within weeks.</p>
           <a class="btn primary" href="#contact">Book a reset call</a>
         </div>
       </div>
 
       <h3 class="deliver-title">What you get</h3>
-      <ul class="deliverables">
-        <li><h4>A clear diagnosis</h4><p>Where time and money leak, and the one change with the biggest payoff.</p></li>
-        <li><h4>Working software, not a report</h4><p>The rebuilt workflow live and in your team's hands.</p></li>
-        <li><h4>Lower running costs</h4><p>Fewer licences, less manual work, tools sized to your organisation.</p></li>
-        <li><h4>A team that keeps the pace</h4><p>Your people own the result. No lock-in, no dependency on me.</p></li>
-      </ul>
+      <ol class="deliverables">
+        <li><h4>A diagnosis</h4><p>Where time and money go, and which change pays off first.</p></li>
+        <li><h4>Working software</h4><p>The new workflow running and used by your team.</p></li>
+        <li><h4>Lower running costs</h4><p>Fewer licences and less manual work.</p></li>
+        <li><h4>Your team owns it</h4><p>Code, docs and know-how stay with you after I leave.</p></li>
+      </ol>
 
-      <p class="proof">I run the same playbook on my own ventures: NGOstack, NGOradar and NGOmate were
-        built and shipped lean, for the sector they serve. <a href="#projects">See what I'm building →</a></p>
+      <p class="proof">I build my own products the same way, including NGOstack, NGOradar and NGOmate.
+        <a href="#projects">See the projects →</a></p>
     </section>
 
     <section id="projects" class="projects">
@@ -119,7 +125,7 @@
         <h2>What I'm building</h2>
         <a href="https://github.com/{{GITHUB}}" rel="noopener">Open source on GitHub →</a>
       </div>
-      <p class="section-intro">Tools and communities that help mission-driven organisations find funding, work together and prove their impact.</p>
+      <p class="section-intro">Most of what I build is for NGOs and impact startups.</p>
       <ul class="projects-list">{{PROJECTS}}
       </ul>
     </section>
@@ -134,21 +140,22 @@
       </ul>
     </section>
 
-
     <section id="contact" class="contact">
-      <h2>Let's build something useful</h2>
-      <p>Working on something for the public good, or running an organisation that needs to
-        move fast again? Let's talk.</p>
+      <h2>Get in touch</h2>
+      <p>If you run an NGO, or an organisation that has slowed down, I'd like to hear from you.</p>
       <div class="actions">
-        <a class="btn primary" href="{{LINKEDIN}}" rel="noopener me">Connect on LinkedIn</a>
+        <a class="btn primary" href="{{LINKEDIN}}" rel="noopener me">Message me on LinkedIn</a>
         <a class="btn" href="{{SUBSTACK}}" rel="noopener me">Message me on Substack</a>
         <a class="btn" href="https://github.com/{{GITHUB}}" rel="noopener me">GitHub</a>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <p>© {{YEAR}} {{NAME}} · Built by hand, hosted on GitHub Pages · <a href="{{LINKEDIN}}" rel="me">LinkedIn</a> · <a href="{{SUBSTACK}}/feed">RSS</a></p>
+    <p>© {{YEAR}} {{NAME}} · Last updated {{UPDATED}} · <a href="{{LINKEDIN}}" rel="me">LinkedIn</a> · <a href="{{SUBSTACK}}/feed">RSS</a></p>
+    <p>Hosted on GitHub Pages. No cookies, no trackers.</p>
   </footer>
+
 </body>
 </html>

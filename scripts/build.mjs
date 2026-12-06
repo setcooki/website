@@ -162,22 +162,27 @@ async function fetchProjects() {
 
 // ---------- render ----------
 
+// Cards render as little windows: a title bar (decorative) and a body.
 const renderPosts = (posts) =>
   posts.length
     ? posts
         .map(
-          (p) => `
+          (p, i) => `
         <li class="post">
           <a href="${escapeHtml(safeUrl(p.url))}" rel="noopener">
-            ${p.image ? `<img src="${escapeHtml(safeUrl(p.image))}" alt="" loading="lazy" width="320" height="180">` : ''}
-            <time datetime="${escapeHtml(p.date)}">${formatDate(p.date)}</time>
-            <h3>${escapeHtml(p.title)}</h3>
-            <p>${escapeHtml(p.description)}</p>
+            <div class="titlebar" aria-hidden="true"><i class="box"></i><span>${formatDate(p.date)}</span></div>
+            <div class="win-body">
+              ${p.image ? `<img src="${escapeHtml(safeUrl(p.image))}" alt="" loading="lazy" width="320" height="180">` : ''}
+              ${i === 0 ? '<span class="new">New</span>' : ''}
+              <h3>${escapeHtml(p.title)}</h3>
+              <p>${escapeHtml(p.description)}</p>
+              <time class="visually-hidden" datetime="${escapeHtml(p.date)}">Published ${formatDate(p.date)}</time>
+            </div>
           </a>
         </li>`,
         )
         .join('')
-    : `<li class="empty">New essays coming soon — <a href="${escapeHtml(config.substack)}">read on Substack</a>.</li>`;
+    : `<li class="empty">New essays coming soon. <a href="${escapeHtml(config.substack)}">Read on Substack</a>.</li>`;
 
 const renderProjects = (projects) =>
   projects
@@ -187,15 +192,17 @@ const renderProjects = (projects) =>
       return `
         <li class="project">
           <a href="${escapeHtml(safeUrl(p.url))}" rel="noopener">
-            <div class="project-head">
-              ${icon ? `<img src="${escapeHtml(icon)}" alt="" width="44" height="44" loading="lazy">` : ''}
-              <div>
-                <h3>${escapeHtml(p.name)}</h3>
-                ${p.tagline ? `<p class="tagline">${escapeHtml(p.tagline)}</p>` : ''}
+            <div class="titlebar" aria-hidden="true"><i class="box"></i><span>${escapeHtml(host)}</span></div>
+            <div class="win-body">
+              <div class="project-head">
+                ${icon ? `<img src="${escapeHtml(icon)}" alt="" width="44" height="44" loading="lazy">` : ''}
+                <div>
+                  <h3>${escapeHtml(p.name)}</h3>
+                  ${p.tagline ? `<p class="tagline">${escapeHtml(p.tagline)}</p>` : ''}
+                </div>
               </div>
+              <p>${escapeHtml(p.description)}</p>
             </div>
-            <p>${escapeHtml(p.description)}</p>
-            <span class="meta">${escapeHtml(host)} ↗</span>
           </a>
         </li>`;
     })
@@ -220,6 +227,9 @@ const vars = {
   LINKEDIN: escapeHtml(safeUrl(config.linkedin)),
   VENTURES: String(config.projects.length),
   YEAR: String(new Date().getFullYear()),
+  UPDATED: formatDate(new Date().toISOString()),
+  LATEST_TITLE: escapeHtml(posts[0]?.title ?? 'essays'),
+  LATEST_URL: escapeHtml(safeUrl(posts[0]?.url ?? '') || config.substack),
   POSTS: renderPosts(posts),
   PROJECTS: renderProjects(projects),
 };
