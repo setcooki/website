@@ -33,6 +33,8 @@ Package manager is **Yarn 1** (`packageManager` in package.json). Use `yarn`, ne
    "Takeoff for Combat" by Spring Spring (0CC-FamiTracker, CC0, from OpenGameArt), in `src/assets/music/` as OGG plus an
    MP3 fallback. No other audio files, no third-party requests, no storage, nothing loads before play, never autoplay,
    and the page must work without it.
+   Second exception: `src/assets/trail.js`, a pixel-sparkle mouse trail over the desktop margins only. Off on touch
+   devices and with `prefers-reduced-motion`; no storage, nothing leaves the page.
 2. **Render at build time.** Content (posts, projects) is baked into HTML so the page works without JavaScript and is indexable.
 3. **Relative asset paths.** Never use root-absolute paths (`/assets/...`): the page must work both on the custom domain and under `/website/` (local previews, the github.io fallback).
 4. **Escape everything external.** Every value that comes from the feed or the API goes through `escapeHtml`, and URLs through `safeUrl` (https only).

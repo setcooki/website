@@ -30,6 +30,9 @@
   --cloud-solid: #e4e4f2;
   --bird: #2e3170;
   --sun: #ffe27a;
+  --spark-a: #ffffff;
+  --spark-b: #ffe27a;
+  --spark-c: #c9cbff;
   --star: transparent;
   --chrome: Charcoal, Chicago, ChicagoFLF, Geneva, Verdana, sans-serif;
   --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; /* prose stays modern for readability */
@@ -84,6 +87,9 @@
     --cloud: rgba(255, 255, 255, .06);
     --cloud-solid: #6a6a80;
     --star: #c9c9ff;
+    --spark-a: #c9c9ff;
+    --spark-b: #e6ff7a;
+    --spark-c: #ffffff;
   }
 }
 
@@ -178,6 +184,19 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .drift, .scroll-far, .rays, .stars, .win, .shooting, .puff, .flock, .wing-up, .wing-dn, .fly { animation: none; }
   .wing-dn, .puff, .fly { opacity: 0; }
+}
+
+/* ---------- mouse trail (assets/trail.js): pixel sparkles over the desktop ---------- */
+.spark {
+  position: fixed; z-index: 30; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  pointer-events: none; opacity: 0; background: var(--spark-a);
+}
+.spark.s1 { background: var(--spark-b); width: 4px; height: 4px; margin: -2px 0 0 -2px; }
+.spark.s2 { background: var(--spark-c); }
+.spark.on { animation: spark .55s steps(5) forwards; }
+@keyframes spark {
+  0% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(var(--dx, 0), 10px); }
 }
 
 /* ---------- menu bar ---------- */
