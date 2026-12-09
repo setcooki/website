@@ -435,6 +435,22 @@ section[id] { scroll-margin-top: var(--s6); }
 }
 @media (prefers-reduced-motion: reduce) { .is-playing .cs-eq i { animation: none; height: 70%; } }
 
+/* phones: shrink the strip to one small round play button in the corner, out of the way of the text */
+@media (max-width: 720px), (pointer: coarse) {
+  .control-strip {
+    left: auto; right: var(--s3); bottom: var(--s3); height: auto; padding: 0; gap: 0;
+    background: none; border: 0; box-shadow: none;
+  }
+  .cs-title, .cs-vol, .cs-tab, .cs-eq { display: none; }
+  .cs-play {
+    width: 2.75rem; height: 2.75rem; border-radius: 50%; font-size: .9rem; letter-spacing: 0;
+    box-shadow: inset -1px -1px 0 var(--bevel-dark), 2px 2px 0 rgba(0, 0, 0, .35);
+    opacity: .85;
+  }
+  .is-playing .cs-play { opacity: 1; }
+  .site-footer { margin-bottom: 5rem; }
+}
+
 @media (max-width: 720px) {
   .cols { grid-template-columns: 1fr; }
   .window { margin: var(--s3) var(--s2); }
