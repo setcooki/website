@@ -85,13 +85,21 @@ async function get(url, headers = {}) {
 async function fetchPosts() {
   const xml = await (await get(`${config.substack}/feed`)).text();
   const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
-  return items.slice(0, config.maxPosts).map((item) => ({
-    title: tag(item, 'title'),
-    description: tag(item, 'description'),
-    url: tag(item, 'link'),
-    date: new Date(tag(item, 'pubDate')).toISOString(),
-    image: (item.match(/<enclosure[^>]*url="([^"]+)"/) ?? [])[1] ?? '',
-  }));
+  const posts = items
+    .map((item) => ({
+      title: tag(item, 'title'),
+      description: tag(item, 'description'),
+      url: tag(item, 'link'),
+      date: new Date(tag(item, 'pubDate')).toISOString(),
+      image: (item.match(/<enclosure[^>]*url="([^"]+)"/) ?? [])[1] ?? '',
+    }))
+    .filter((p) => p.title !== 'Coming soon'); // Substack's placeholder post
+  if (!posts.length) throw new Error('feed has no posts');
+
+  // The feed only carries the newest posts, so keep cached ones that are older than its last entry.
+  const oldest = posts.reduce((min, p) => (p.date < min ? p.date : min), posts[0].date);
+  const older = (await readCache('posts')).filter((p) => p.date < oldest);
+  return [...posts, ...older];
 }
 
 // Parse <meta> and <link> tags into attribute maps (attribute order varies by site).
@@ -231,24 +239,30 @@ const vars = {
   UPDATED: formatDate(new Date().toISOString()),
   LATEST_TITLE: escapeHtml(posts[0]?.title ?? 'essays'),
   LATEST_URL: escapeHtml(safeUrl(posts[0]?.url ?? '') || config.substack),
-  POSTS: renderPosts(posts),
+  POSTS: renderPosts(posts.slice(0, config.maxPosts)),
+  ALL_POSTS: renderPosts(posts),
+  POST_COUNT: String(posts.length),
   PROJECTS: renderProjects(projects),
 };
 
-const indexPath = path.join(dist, 'index.html');
-const html = (await readFile(indexPath, 'utf8')).replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? m);
-await writeFile(indexPath, html);
+const pages = ['', 'essays/']; // each has an index.html template in src/
+for (const page of pages) {
+  const file = path.join(dist, page, 'index.html');
+  const html = (await readFile(file, 'utf8')).replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? m);
+  await writeFile(file, html);
+}
 await writeFile(path.join(dist, '.nojekyll'), '');
 
-// The site is a single page, so the sitemap has one entry; lastmod matches the "Last updated" in the footer.
+// One sitemap entry per page; lastmod matches the "Last updated" in the footer.
+const lastmod = new Date().toISOString().slice(0, 10);
 await writeFile(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${escapeHtml(config.siteUrl)}</loc>
-    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>
-  </url>
+${pages.map((page) => `  <url>
+    <loc>${escapeHtml(new URL(page, config.siteUrl).href)}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>`).join('\n')}
 </urlset>
 `,
 );

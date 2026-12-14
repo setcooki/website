@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essays · {{NAME}}</title>
+  <meta name="description" content="All essays by {{NAME}} on AI, work, startups and reset engineering, published on Substack.">
+  <link rel="canonical" href="{{SITE_URL}}essays/">
+  <meta property="og:title" content="Essays · {{NAME}}">
+  <meta property="og:description" content="All essays by {{NAME}} on AI, work, startups and reset engineering.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{SITE_URL}}essays/">
+  <meta property="og:image" content="https://github.com/{{GITHUB}}.png?size=400">
+  <meta name="theme-color" content="#dddddd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2b2b2e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{NAME}} on Substack" href="{{SUBSTACK}}/feed">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="menubar">
+    <a class="menu-logo" href="../" aria-label="{{NAME}}, home">s</a>
+    <span class="menu-name">{{NAME}}</span>
+    <nav aria-label="Primary">
+      <a href="../#about">About</a>
+      <a href="../#reset">Reset</a>
+      <a href="../#projects">Projects</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="window">
+    <div class="titlebar" aria-hidden="true"><i class="box"></i><span>Essays</span><i class="box zoom"></i></div>
+    <div class="window-body">
+    <section class="archive writing">
+      <h1>Essays</h1>
+      <p class="section-intro">Everything I've published on Substack, newest first. <a href="{{SUBSTACK}}/subscribe" rel="noopener">Subscribe there</a> to get new ones by email.</p>
+      <h2 class="visually-hidden">All essays</h2>
+      <ul class="posts">{{ALL_POSTS}}
+      </ul>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© {{YEAR}} {{NAME}} · Last updated {{UPDATED}} · <a href="../">Home</a> · <a href="{{LINKEDIN}}" rel="me">LinkedIn</a> · <a href="{{SUBSTACK}}/feed">RSS</a></p>
+    <p>Hosted on GitHub Pages. No cookies, no trackers.</p>
+  </footer>
+  <script src="../assets/trail.js" type="module"></script>
+</body>
+</html>

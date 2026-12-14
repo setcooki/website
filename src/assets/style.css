@@ -331,6 +331,11 @@ section[id] { scroll-margin-top: var(--s6); }
 .proof a { white-space: nowrap; }
 .section-intro { color: var(--muted); margin: var(--s2) 0 var(--s5); }
 
+/* ---------- essays page ---------- */
+.archive { border-top: 0; padding-top: 0; }
+.archive h1 { margin-bottom: 0; }
+.menubar nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
 /* ---------- card windows ---------- */
 .posts, .projects-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
 .posts { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
