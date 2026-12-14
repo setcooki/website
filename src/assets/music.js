@@ -8,13 +8,12 @@ const strip = document.querySelector('.control-strip');
 if (strip && 'AudioContext' in window) {
   const btn = strip.querySelector('.cs-play');
   const vol = strip.querySelector('.cs-volume');
-  const base = 'assets/music/takeoff-for-combat';
+  const base = new URL('./music/takeoff-for-combat', import.meta.url).href;
   let ctx, gain, loading;
   strip.hidden = false;
 
   const setPlaying = (on) => {
     strip.classList.toggle('is-playing', on);
-    btn.setAttribute('aria-pressed', String(on));
     btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
     btn.textContent = on ? '❚❚' : '▶';
   };
@@ -39,15 +38,16 @@ if (strip && 'AudioContext' in window) {
   btn.addEventListener('click', async () => {
     const wantPlay = !strip.classList.contains('is-playing');
     try {
-      if (!ctx) {
-        btn.disabled = true;
-        loading = start();
-      }
+      btn.disabled = true;
+      loading ??= start();
       await loading;
       if (wantPlay) await ctx.resume();
       else await ctx.suspend();
     } catch (err) {
       console.warn(err);
+      // forget the failed attempt, so the next click tries again
+      ctx?.close();
+      ctx = gain = loading = undefined;
     } finally {
       btn.disabled = false;
     }

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Live-preview dev server (zero dependencies).
-// Builds once (with fresh data unless --offline), serves dist/, watches src/ and
-// config.json, rebuilds offline on change and reloads the browser via SSE.
+// Builds once (with fresh data unless --offline), serves dist/, watches src/, scripts/,
+// config.json and data/summaries.json, rebuilds offline on change and reloads the browser via SSE.
 // Usage: node scripts/dev.mjs [--offline]   env: PORT (default 8096)
 
 import { createServer } from 'node:http';
@@ -28,6 +28,9 @@ const types = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
+  '.xml': 'application/xml; charset=utf-8',
+  '.ogg': 'audio/ogg',
+  '.mp3': 'audio/mpeg',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
 };
@@ -57,18 +60,25 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  let file = path.normalize(path.join(dist, decodeURIComponent(url.pathname)));
-  if (!file.startsWith(dist)) return void res.writeHead(403).end('Forbidden');
-
-  try {
-    if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
+  const send = async (status, file) => {
     let body = await readFile(file);
     const ext = path.extname(file);
     if (ext === '.html') body = body.toString().replace('</body>', `${reloadSnippet}\n</body>`);
-    res.writeHead(200, { 'content-type': types[ext] ?? 'application/octet-stream', 'cache-control': 'no-store' });
+    res.writeHead(status, { 'content-type': types[ext] ?? 'application/octet-stream', 'cache-control': 'no-store' });
     res.end(body);
+  };
+
+  try {
+    let file = path.join(dist, decodeURIComponent(url.pathname)); // throws on a malformed URL
+    if (file !== dist && !file.startsWith(dist + path.sep)) return void res.writeHead(403).end('Forbidden');
+    if ((await stat(file)).isDirectory()) {
+      // like GitHub Pages: add the slash, or the page's relative links break
+      if (!url.pathname.endsWith('/')) return void res.writeHead(301, { location: `${url.pathname}/` }).end();
+      file = path.join(file, 'index.html');
+    }
+    await send(200, file);
   } catch {
-    res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
+    await send(404, path.join(dist, '404.html')).catch(() => res.writeHead(404).end('Not found'));
   }
 });
 
@@ -102,9 +112,12 @@ const onChange = (label) => (_event, name) => {
 await build(offline ? ['--offline'] : []);
 
 watch(path.join(root, 'src'), { recursive: true }, onChange('src'));
-watch(path.join(root, 'config.json'), onChange('config.json'));
-watch(path.join(root, 'scripts/build.mjs'), onChange('scripts/build.mjs'));
+watch(path.join(root, 'scripts'), { recursive: true }, onChange('scripts'));
+// Watch the folders, not the files: editors that save by renaming would drop a file watch.
+const only = (file, handler) => (event, name) => name === file && handler(event, name);
+watch(root, only('config.json', onChange('.')));
+watch(path.join(root, 'data'), only('summaries.json', onChange('data')));
 
-server.listen(port, () => {
-  console.log(`\n● Live preview at http://localhost:${port}  (watching src/, config.json; Ctrl+C to stop)`);
+server.listen(port, 'localhost', () => {
+  console.log(`\n● Live preview at http://localhost:${port}  (Ctrl+C to stop)`);
 });

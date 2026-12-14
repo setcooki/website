@@ -1,0 +1,52 @@
+{
+  "as-if-nothing-happened": [
+    "Why the AI wrapper boom has a shelf life. I start with my own idea, gyver.dev, which I switched off after seeing that my orchestration setup already did the job. Reselling a model isn't pioneering: it fences off ground the AI labs made and charges entry until the fence moves.",
+    "My test: if the best frontier model could rebuild your product in a reasonable time, and reach the data it runs on, you don't have an edge, only a head start. My bet is that by the end of 2029, a monthly fee for a prompt around someone else's model will be hard to explain.",
+    "What lasts is the data that keeps arriving because someone trusts you. I see room for pioneers where the physical world meets the virtual, where machines meet machines, and where people meet the machine. The way there is deep partnership with a few customers who need each other, not a thin product sold to many."
+  ],
+  "the-age-of-ai-and-how-evolution-got": [
+    "A thought exercise about how we got to the age of AI, traced backwards: past the computer, the network, print and writing, to the first mind that stepped out of the world in order to see it. That distance gave us memory, foresight and culture, and it also separated us from what we were looking at.",
+    "Every age since has fixed more of the mind outside the body. The computer let us store a process and run it again, and AI is the last piece handed over: a machine made of replay, trained on what we wrote down, missing what was never written.",
+    "The next step in that line could have been the mind turning to look at itself. We built a machine instead. The risk I see is less extinction than substitution: a species that outsources its own evolution simply stops. Nothing is decided centrally, though. It is decided by what each of us builds, buys, refuses and teaches."
+  ],
+  "the-ai-lead-and-the-new-operator": [
+    "For anyone selling code or buying it. The machine now writes and executes; the person who sets the spec, holds the guardrails and owns the outcome is what I call the AI Lead. Yet the market still hires and bills as if one pair of hands did all the typing, and developers, recruiters and clients each have a reason to keep it that way.",
+    "Seven things should move the price: compute, setup, attention, experience, domain, judgment and trust. An hourly invoice sees one of them.",
+    "I compare three models that already work in neighbouring trades: the package (fixed price for a defined result), the room (a retainer for holding the floor) and the absence (standby, paid again when something fires). I also propose signals to judge a lead by: completed projects, past blast radius, principles, judgment and what former clients say. Change the unit, and the time saved stays yours."
+  ],
+  "the-show-must-go-on-why-ai-ends-your": [
+    "Knowing more than the next person has stopped being a currency. The thing that knew the difference now sits on everyone's device, and soon in a robot's body. So why does the theatre of work carry on as before?",
+    "I see three reasons that stack. A running system doesn't reform itself from the inside. There is no new script yet that pays the rent. And many large organisations cut the nerve they would need to adapt, long ago, when they outsourced the place where they actually heard their customers.",
+    "So they don't transform, they fragment. That opens room for whatever is small, fast and able to change shape. The advice is practical: own something, run several small streams instead of leaning on one salary, and build for the people a giant will never bother to serve well. How it all ends, I don't know."
+  ],
+  "ai-operator-for-dummies": [
+    "A short manual written in the voice of the AI itself, set in 2027. An AI operator is simply whoever sits between a goal and a machine and keeps the two pointed at each other. No certificate needed, and no API knowledge: if you can say what you want, you can start.",
+    "The rest is what the machine will tell you about itself. It forgets between sessions, so bring notes. It will execute a bad brief with full confidence unless you ask it to challenge you. It can build almost anything but cannot tell you why it should exist, so answer that in one sentence first.",
+    "The method is planning a dinner: decide who it is for, brief like a recipe, taste and adjust, keep the leftovers, then plan the next one. The skills involved are old ones: clarity, purpose and saying what you mean."
+  ],
+  "in-the-empire-of-ai-no-one-survives": [
+    "Watching Karen Hao, author of Empire of AI, question a podcast host about what AI did to his business prompted this one. AI made building free, so everything gets built and drowns everything else. My answer for those of us further down the food chain is the tag team: two people, a builder and a seller.",
+    "When one is worn out, the other carries. When one is sick or away, the work doesn't stop. Building got cheap; being trusted by a stranger long enough to send money did not. With AI, a request heard in the morning can be shipped by the afternoon and shown the same evening.",
+    "The duo needs a narrow niche, and can use a quiet third person as anchor. I had argued for larger cohorts before; this is the smallest version that still works when nobody has energy left to organise more. I'm a builder, and openly looking."
+  ],
+  "you-cant-disrupt-abundance-why-the": [
+    "Building a startup used to be the hard part. Now the hard part is anyone noticing you did. One person with AI can ship in days what took a team months, and every launch adds to the fog the next one has to get through.",
+    "That breaks the vocabulary of the startup world. Disruption needs a slow incumbent to outrun, and you can't disrupt abundance. I argue that the venture and accelerator model was already straining before AI, built for a scarcity that is disappearing.",
+    "Meanwhile experienced operators already work across several engagements at once, but alone. What is missing is formations: small groups with a shared theme who push a near-finished product into the market together and learn the truth early. Not co-founding, co-fighting."
+  ],
+  "we-hire-developers-like-we-order": [
+    "A follow-up to The MacGyver Problem. A musician is judged by the track and a filmmaker by the reel, but a developer by a parts list: React, AWS, Kubernetes, years of each. Tools get mistaken for skills.",
+    "Matching keywords can produce a perfect-looking hire and still miss: a company that needed a tent gets a mansion, because nobody could say what was actually needed. Developers, for their part, are made invisible by NDAs, private repositories and work that dissolves into a team.",
+    "With AI, code and years of a framework prove even less. What counts is judgment: seeing where the machine is heading and redirecting it before the damage is done. My suggestion is to flip the direction: give people a real problem, look at how they decide, and match problem to problem-solver."
+  ],
+  "reset-or-regret-integrate-ai-or-integrate": [
+    "Adapt, or become infrastructure for those who did. AI is an inflection point for everything built on software: what took three months can take days, and several kinds of paid software are looking endangered.",
+    "I argue that now is the best window in decades to reset: clear technical debt and vendor lock-in, end SaaS sprawl, and move from using tools to shaping them.",
+    "For developers, the opening is to become the person who knows the systems, orchestrates the agents and cleans up: a gardener for the whole digital estate, where systems thinking and domain knowledge matter more than any one framework. For small and mid-sized organisations, it means flexible careers, room for employees to act as entrepreneurs, and a small team that steers AI in the background."
+  ],
+  "the-macgyver-problem-and-why-nobody": [
+    "Small and mid-sized companies need one person who understands the whole business, from sourcing and logistics to customers, and can also build and orchestrate the technology. I call them the MacGyver, or the digital janitor.",
+    "You won't find them with the current hiring system. Job boards and applicant tracking were made for specialists, so one brief gets split into four job ads that all miss the point. Candidates play along and fill their CVs with keywords, and the one person who could do it all looks like any other full-stack developer.",
+    "My bets instead: networks and word of mouth over keyword search, small trust-based guilds, and paid trial sprints on real problems in place of interviews. Maybe you don't hire your MacGyver at all, and they work for you when you need them."
+  ]
+}

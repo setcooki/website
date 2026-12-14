@@ -11,26 +11,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{SITE_URL}}">
   <meta property="og:image" content="https://github.com/{{GITHUB}}.png?size=400">
-  <meta name="theme-color" content="#dddddd" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#2b2b2e" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="{{NAME}} on Substack" href="{{SUBSTACK}}/feed">
-  <link rel="stylesheet" href="assets/style.css">
+  <meta name="twitter:card" content="summary">
+{{>head}}
+  {{JSON_LD}}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="menubar">
-    <a class="menu-logo" href="./" aria-label="{{NAME}}, home">s</a>
-    <span class="menu-name">{{NAME}}</span>
-    <nav aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#reset">Reset</a>
-      <a href="#projects">Projects</a>
-      <a href="#writing">Writing</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+{{>menubar}}
 
   <svg class="scene" aria-hidden="true" width="100%" height="228" shape-rendering="crispEdges">
     <defs>
@@ -182,6 +168,7 @@
         <a href="essays/">All {{POST_COUNT}} essays →</a>
       </div>
       <p class="section-intro">Sometimes it's tech. Sometimes it's life. Always from the inside.</p>
+      {{FOLLOW}}
       <ul class="posts">{{POSTS}}
       </ul>
     </section>
@@ -199,13 +186,10 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <p>© {{YEAR}} {{NAME}} · Last updated {{UPDATED}} · <a href="{{LINKEDIN}}" rel="me">LinkedIn</a> · <a href="essays/">Essays</a> · <a href="{{SUBSTACK}}/feed">RSS</a></p>
-    <p>Hosted on GitHub Pages. No cookies, no trackers.</p>
-  </footer>
+{{>footer}}
 
   <div class="control-strip" role="region" aria-label="Music player" hidden>
-    <button class="cs-play" type="button" aria-pressed="false" aria-label="Play music">▶</button>
+    <button class="cs-play" type="button" aria-label="Play music">▶</button>
     <span class="cs-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="cs-title">Takeoff for Combat <small>by <a href="https://opengameart.org/content/aeitia-pd-famitracker-chiptune-dump" rel="noopener">Spring Spring</a></small></span>
     <label class="cs-vol"><span class="visually-hidden">Volume</span><input class="cs-volume" type="range" min="0" max="1" step="0.05" value="0.5"></label>

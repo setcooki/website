@@ -2,7 +2,7 @@
   "name": "setcooki-website",
   "private": true,
   "type": "module",
-  "description": "Personal site of setcooki: tech for good & reset engineering, with Substack essays.",
+  "description": "Personal site of setcooki: tech for good, startup & reset engineering, with Substack essays.",
   "packageManager": "yarn@1.22.22",
   "scripts": {
     "build": "node scripts/build.mjs",

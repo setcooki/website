@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}} · {{NAME}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="{{URL}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{DATE_ISO}}">
+  <meta property="og:url" content="{{URL}}">
+  <meta property="og:image" content="{{IMAGE}}">
+  <meta name="twitter:card" content="{{TWITTER_CARD}}">
+{{>head}}
+  {{JSON_LD}}
+</head>
+<body>
+{{>menubar}}
+
+  <main id="main" class="window">
+    <div class="titlebar" aria-hidden="true"><i class="box"></i><span>Essay summary</span><i class="box zoom"></i></div>
+    <div class="window-body">
+    <article class="prose">
+      <h1>{{TITLE}}</h1>
+      <p class="byline">{{NAME}} · <time datetime="{{DATE_ISO}}">{{DATE}}</time> · Summary</p>
+      {{FIGURE}}
+      {{SUBTITLE}}
+      {{SUMMARY}}
+      <div class="actions">
+        <a class="btn primary" href="{{SOURCE}}" rel="noopener">Read the full essay on Substack</a>
+        {{MEDIUM_BUTTON}}
+        <a class="btn" href="{{SUBSTACK}}/subscribe" rel="noopener">Subscribe</a>
+        <a class="btn" href="../">All essays</a>
+      </div>
+    </article>
+    </div>
+  </main>
+
+{{>footer}}
+  <script src="{{ROOT}}assets/trail.js" type="module"></script>
+</body>
+</html>
