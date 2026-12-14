@@ -240,4 +240,18 @@ const html = (await readFile(indexPath, 'utf8')).replace(/\{\{(\w+)\}\}/g, (m, k
 await writeFile(indexPath, html);
 await writeFile(path.join(dist, '.nojekyll'), '');
 
+// The site is a single page, so the sitemap has one entry; lastmod matches the "Last updated" in the footer.
+await writeFile(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${escapeHtml(config.siteUrl)}</loc>
+    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>
+  </url>
+</urlset>
+`,
+);
+await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', config.siteUrl).href}\n`);
+
 console.log(`✓ built dist/ — ${posts.length} posts, ${projects.length} projects`);

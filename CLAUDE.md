@@ -8,7 +8,7 @@ Hosted on GitHub Pages at https://set.cooki.me/ (custom domain; repo `setcooki/w
 
 - `src/`: hand-written static site (`index.html` + `assets/`). This is the source of truth for markup and styles.
 - `scripts/build.mjs`: the only build step. It copies `src/` to `dist/`, fetches the Substack RSS feed and each
-  project site's meta tags, and renders them into `{{PLACEHOLDER}}` slots in `index.html`.
+  project site's meta tags, and renders them into `{{PLACEHOLDER}}` slots in `index.html`. It also writes `sitemap.xml` and `robots.txt` from `siteUrl`.
 - `data/*.json`: cache of the last successful fetch, committed. Used as the fallback when a fetch fails or with `--offline`.
 - `config.json`: name, role, URLs (Substack, GitHub, LinkedIn), post limit, and the `projects` list (name, url, tagline; optional `description` and `icon` overrides, icon as a URL or path on that site, or `iconFile` for a logo committed in `data/icons/`). Each project's description and icon are pulled from its site's meta tags at build time. Change content knobs here, not in the script.
 - `.github/workflows/pages.yml`: builds and deploys on push to `main`, daily at 06:00 UTC (new posts), and on manual dispatch.
