@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createSource } from './lib/data.mjs';
 import { escapeHtml, fill, formatDate, jsonLd, safeUrl } from './lib/html.mjs';
-import { figure, linkButton, paragraphs, postCards, projectCards, sitemap, slugOf, snippet } from './lib/render.mjs';
+import { figure, linkButton, paragraphs, postCards, projectCards, readNext, sitemap, slugOf, snippet } from './lib/render.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'src');
@@ -120,9 +120,9 @@ entries.push({ url: new URL('essays/', siteUrl).href, lastmod: newest });
 
 // One summary page per essay, linking to the full text on Substack. The summaries are written by hand.
 const essay = await template('essays/_essay.html');
-for (const p of posts) {
+const essays = posts.filter((p) => slugOf(p.url));
+for (const [index, p] of essays.entries()) {
   const slug = slugOf(p.url);
-  if (!slug) continue;
   if (!summaries[slug]) console.warn(`! ${slug}: no summary in data/summaries.json, showing the opening paragraph`);
   const summary = [summaries[slug] ?? p.intro].flat().filter(Boolean);
   const url = new URL(`essays/${slug}/`, siteUrl).href;
@@ -140,6 +140,7 @@ for (const p of posts) {
     MEDIUM_BUTTON: linkButton('Read me on Medium', config.medium),
     FIGURE: figure(image),
     SUMMARY: paragraphs(summary),
+    READ_NEXT: readNext(essays, index),
     JSON_LD: jsonLd({
       '@context': 'https://schema.org',
       '@type': 'WebPage',

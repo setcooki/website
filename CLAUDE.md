@@ -6,7 +6,7 @@ Hosted on GitHub Pages at https://set.cooki.me/ (custom domain; repo `setcooki/w
 
 ## Architecture
 
-- `src/`: hand-written static site. This is the source of truth for markup and styles. Page templates: `index.html`, `essays/index.html` (all essays; the home page shows `maxPosts`), `essays/_essay.html` (one summary page per essay, linking to the full text on Substack; never copy full essays here) and `404.html`. Head assets, menu bar and footer are shared in `partials/` and pulled in with `{{>name}}`. `assets/` is copied as is.
+- `src/`: hand-written static site. This is the source of truth for markup and styles. Page templates: `index.html`, `essays/index.html` (all essays; the home page shows `maxPosts`), `essays/_essay.html` (one summary page per essay, linking to the full text on Substack and to three more summaries; never copy full essays here) and `404.html`. Head assets, menu bar and footer are shared in `partials/` and pulled in with `{{>name}}`. `assets/` is copied as is.
 - `scripts/build.mjs`: the only build step (`src/` to `dist/`), with helpers in `scripts/lib/`: `data.mjs` (Substack RSS and each project site's meta tags), `render.mjs` (HTML fragments, sitemap), `html.mjs` (escaping, templates). It fills the `{{PLACEHOLDER}}` slots (an unknown one fails the build) and writes `sitemap.xml` and `robots.txt` from `siteUrl`.
 - `data/summaries.json`: hand-written essay summaries, keyed by the Substack slug. An essay without one shows its opening paragraph and the build warns.
 - `data/posts.json`, `data/projects.json`, `data/icons/`: cache of the last successful fetch, committed. Used as the fallback when a fetch fails or with `--offline`.

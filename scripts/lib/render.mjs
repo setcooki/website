@@ -53,6 +53,21 @@ export const projectCards = (projects) =>
     })
     .join('');
 
+// The next older essays, wrapping round to the newest, so every summary gets the same number of links.
+export const readNext = (essays, index, count = 3) => {
+  const next = Array.from({ length: Math.min(count, essays.length - 1) }, (_, i) => essays[(index + i + 1) % essays.length]);
+  if (!next.length) return '';
+  const items = next.map(
+    (p) => `
+          <li><a href="../${slugOf(p.url)}/">${escapeHtml(p.title)}</a> <time datetime="${escapeHtml(p.date)}">${formatDate(p.date)}</time></li>`,
+  );
+  return `<nav class="read-next" aria-labelledby="read-next">
+        <h2 id="read-next">Read next</h2>
+        <ul>${items.join('')}
+        </ul>
+      </nav>`;
+};
+
 export const linkButton = (label, url) =>
   safeUrl(url) ? `<a class="btn" href="${escapeHtml(url)}" rel="noopener me">${label}</a>` : '';
 
