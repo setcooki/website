@@ -155,5 +155,7 @@ export function createSource({ dataDir, offline }) {
     projects: (list) => withCache('projects', () => fetchProjects(list)),
     // Hand-written, keyed by Substack slug: a paragraph or a list of paragraphs.
     summaries: () => readJson('summaries', {}),
+    // Hand-written, keyed by Substack slug: the essay's own article on Medium.
+    medium: () => readJson('medium', {}),
   };
 }

@@ -18,10 +18,11 @@ const dataDir = path.join(root, 'data');
 
 const config = JSON.parse(await readFile(path.join(root, 'config.json'), 'utf8'));
 const source = createSource({ dataDir, offline: process.argv.includes('--offline') });
-const [posts, projects, summaries] = await Promise.all([
+const [posts, projects, summaries, mediumLinks] = await Promise.all([
   source.posts(config.substack),
   source.projects(config.projects),
   source.summaries(),
+  source.medium(),
 ]);
 
 // ---------- assets ----------
@@ -137,7 +138,9 @@ for (const [index, p] of essays.entries()) {
     DATE_ISO: escapeHtml(p.date),
     DATE: formatDate(p.date),
     SOURCE: escapeHtml(safeUrl(p.url)),
-    MEDIUM_BUTTON: linkButton('Read me on Medium', config.medium),
+    MEDIUM_BUTTON: mediumLinks[slug]
+      ? linkButton('Read this essay on Medium', mediumLinks[slug])
+      : linkButton('Read me on Medium', config.medium),
     FIGURE: figure(image),
     SUMMARY: paragraphs(summary),
     READ_NEXT: readNext(essays, index),
